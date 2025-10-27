@@ -1,0 +1,174 @@
+/* Basic setup */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    /* Energetic gradient background */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: white;
+    overflow: hidden; /* Hide scrollbars */
+}
+
+/* Glassmorphism container */
+#trainer-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 0.2);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 2em;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Stats Bar */
+#stats-bar {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    padding: 10px;
+}
+.stat-box {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #eee;
+}
+.stat-box span {
+    display: block;
+    font-size: 1.8em;
+    font-weight: 700;
+    color: white;
+}
+
+/* Main Play Button */
+#play-button {
+    background-color: #48dbfb; /* Bright blue */
+    color: #130f40;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+#play-button:hover {
+    transform: scale(1.05);
+    background-color: #00c4ff;
+}
+#play-button:disabled {
+    background-color: #576574;
+    cursor: not-allowed;
+    transform: scale(1);
+}
+
+/* Message Area Feedback */
+#message {
+    font-size: 1.2em;
+    margin: 20px 0;
+    min-height: 1.3em;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+/* Feedback classes to be added by JS */
+.correct {
+    color: #2ecc71 !important; /* Bright green */
+    animation: correct-shake 0.4s ease;
+}
+.wrong {
+    color: #e74c3c !important; /* Bright red */
+    animation: wrong-shake 0.4s ease;
+}
+.info {
+    color: #f39c12 !important; /* Bright yellow */
+}
+
+/* Answer Buttons */
+#answer-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+#answer-buttons button {
+    background: #ff6b6b; /* Bright coral */
+    color: white;
+    padding: 15px 10px;
+    font-size: 1.1em;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#answer-buttons button:hover {
+    transform: scale(1.1) rotate(3deg);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* NEW: Special hover for practice mode */
+body.practice-mode #answer-buttons button:hover {
+    background: #ff8e8e; /* Lighter coral */
+    transform: scale(1.1); /* Simpler animation */
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+
+/* NEW: Controls container */
+#controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap; /* Allows wrapping on small screens */
+}
+#level-select {
+    display: flex;
+    gap: 10px;
+}
+
+/* Shared style for level and practice buttons */
+.level-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.level-btn:hover {
+    background: white;
+    color: #764ba2;
+}
+/* 'active' class applies to selected level AND practice mode */
+.level-btn.active {
+    background: white;
+    color: #764ba2;
+    font-weight: 700;
+}
+
+/* Animations */
+@keyframes correct-shake {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+@keyframes wrong-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Ear Trainer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="trainer-container">
+        <h2>Super Ear Trainer 🎶</h2>
+
+        <div id="stats-bar">
+            <div class="stat-box">
+                SCORE
+                <span id="score">0</span>
+            </div>
+            <div class="stat-box">
+                LEVEL
+                <span id="level">1</span>
+            </div>
+            <div class="stat-box">
+                TRIALS
+                <span id="trials">3</span>
+            </div>
+        </div>
+        
+        <button id="play-button">Start Game</button>
+        
+        <p id="message">Loading your progress...</p>
+        
+        <div id="answer-buttons"></div>
+        
+        <div id="controls">
+            <div id="level-select">
+                <button class="level-btn" data-level="1">Level 1</button>
+                <button class="level-btn" data-level="2">Level 2</button>
+                <button class="level-btn" data-level="3">Level 3</button>
+            </div>
+            <button id="practice-button" class="level-btn">Practice Mode</button>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+
+</body>
+</html>
