@@ -2,47 +2,196 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Super Ear Trainer</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="PULL — train true relative pitch across all 12 chromatic notes, major & minor gravity, 8 chord qualities, multiple octaves, and 5 instrument voices.">
+    <meta name="theme-color" content="#F5F1E9">
+    <title>PULL — Hear Home. Feel Gravity.</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B6B64'/%3E%3Cline x1='6' y1='21' x2='26' y2='21' stroke='%23E0F1EF' stroke-width='2' stroke-linecap='round' opacity='.55'/%3E%3Ccircle cx='11' cy='21' r='3.2' fill='%23FFFEFA'/%3E%3Ccircle cx='21' cy='11' r='3.5' fill='%23F5B041'/%3E%3Cpath d='M13.6 18.6 L18.5 13.7' stroke='%23FFFEFA' stroke-width='1.8' stroke-linecap='round' stroke-dasharray='2 2.5'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
+    <div class="ambient-halo" aria-hidden="true"></div>
 
-    <div id="trainer-container">
-        <h2>Super Ear Trainer 🎶</h2>
+    <main class="app">
+        <header class="topbar">
+            <div class="brand">
+                <svg class="brand-mark" viewBox="0 0 28 28" width="26" height="26" fill="none" aria-hidden="true">
+                    <rect width="28" height="28" rx="8" fill="#0B6B64"/>
+                    <line x1="5" y1="18.5" x2="23" y2="18.5" stroke="#E0F1EF" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+                    <circle cx="9.5" cy="18.5" r="2.8" fill="#FFFEFA"/>
+                    <circle cx="18.5" cy="9.5" r="3" fill="#F5B041"/>
+                    <path d="M12 16L16 12" stroke="#FFFEFA" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 2.2"/>
+                </svg>
+                <div class="brand-copy">
+                    <h1 class="brand-title">PULL</h1>
+                    <p class="brand-sub">Hear Home. Feel Gravity.</p>
+                </div>
+            </div>
 
-        <div id="stats-bar">
-            <div class="stat-box">
-                SCORE
-                <span id="score">0</span>
+            <nav class="seg" role="tablist" aria-label="Mode">
+                <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-mode="play">Play</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="daily">Daily</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="jam">Jam</button>
+            </nav>
+
+            <div class="top-actions">
+                <button type="button" class="icon-btn" id="mute-btn" aria-label="Mute sound" aria-pressed="false" title="Mute / Unmute">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path class="vol-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path class="vol-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                        <path class="vol-mute hidden" d="M23 9l-6 6M17 9l6 6"></path>
+                    </svg>
+                </button>
+                <button type="button" class="icon-btn" id="settings-btn" aria-label="Sound and settings" aria-expanded="false" aria-controls="settings-backdrop" title="Sound &amp; Settings">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+                    </svg>
+                </button>
             </div>
-            <div class="stat-box">
-                LEVEL
-                <span id="level">1</span>
+        </header>
+
+        <section class="context-bar" aria-label="Stage and progress">
+            <div class="stage-strip" id="stage-strip" role="group" aria-label="Stages"></div>
+
+            <div class="daily-meta hidden" id="daily-meta">
+                <span class="chip-badge" id="daily-num">Daily #1</span>
+                <span class="meta-txt" id="daily-key">Key: C</span>
             </div>
-            <div class="stat-box">
-                TRIALS
-                <span id="trials">3</span>
+
+            <div class="jam-meta hidden" id="jam-meta" role="group" aria-label="Jam instrument">
+                <button type="button" class="pill-btn is-active" data-jam="diatonic" aria-pressed="true">7</button>
+                <button type="button" class="pill-btn" data-jam="penta" aria-pressed="false">Penta</button>
+                <button type="button" class="pill-btn" data-jam="all12" aria-pressed="false">All 12</button>
+                <button type="button" class="pill-btn" data-jam="chords" aria-pressed="false">Chords</button>
             </div>
-        </div>
-        
-        <button id="play-button">Start Game</button>
-        
-        <p id="message">Loading your progress...</p>
-        
-        <div id="answer-buttons"></div>
-        
-        <div id="controls">
-            <div id="level-select">
-                <button class="level-btn" data-level="1">Level 1</button>
-                <button class="level-btn" data-level="2">Level 2</button>
-                <button class="level-btn" data-level="3">Level 3</button>
+
+            <div class="telemetry" id="telemetry">
+                <span class="tele"><span class="tele-lbl" id="streak-lbl">Streak</span><strong class="tele-val" id="streak-val">0</strong></span>
+                <span class="combo-pill hidden" id="combo-chip">×1.25</span>
+                <span class="tele"><span class="tele-lbl">XP</span><strong class="tele-val" id="xp-val">0</strong></span>
             </div>
-            <button id="practice-button" class="level-btn">Practice Mode</button>
+        </section>
+
+        <section class="deck" aria-label="Ear game deck">
+            <div class="deck-head" id="deck-head">
+                <div class="set-track" id="set-track" aria-label="Round progress">
+                    <span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
+                </div>
+                <div class="tries" id="tries-wrap" aria-label="3 tries left">
+                    <span class="tries-lbl">Tries</span>
+                    <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                </div>
+            </div>
+
+            <div id="stage-view" class="stage-view">
+                <div class="field-wrap">
+                    <canvas id="gravity-canvas" role="img" aria-label="Live pitch gravity field showing distance from Home"></canvas>
+                </div>
+
+                <div class="feedback">
+                    <p class="status" id="status-line" role="status" aria-live="polite">Hear Home, then spot which bar floated away.</p>
+                    <p class="insight" id="insight-line">Two unmistakable sounds: Home and Open.</p>
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="btn-primary" id="primary-btn">
+                        <span class="btn-ico" id="primary-icon" aria-hidden="true">▶</span>
+                        <span id="primary-label">Start Round 1</span>
+                    </button>
+                    <button type="button" class="btn-secondary" id="helper-btn" title="Play Home reference tone (H)">
+                        <span class="home-dot" id="helper-dot" aria-hidden="true"></span>
+                        <span id="helper-label">Home</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="recap-view" class="recap hidden" aria-live="polite">
+                <p class="recap-kicker" id="recap-kicker">Set Complete</p>
+                <h2 class="recap-title" id="recap-title">Right in the zone!</h2>
+                <div class="recap-metrics">
+                    <div><strong id="recap-score">15/15</strong><span>Score</span></div>
+                    <div><strong id="recap-acc">100%</strong><span>Accuracy</span></div>
+                    <div><strong id="recap-first">5/5</strong><span>First try</span></div>
+                </div>
+                <div class="recap-squares" id="recap-squares" aria-label="Round results"></div>
+                <p class="recap-unlock hidden" id="recap-unlock"></p>
+                <p class="recap-coach" id="recap-coach"></p>
+                <div class="recap-actions">
+                    <button type="button" class="btn-primary" id="recap-next-btn">Next Stage</button>
+                    <button type="button" class="btn-secondary" id="recap-retry-btn">Play Again</button>
+                    <button type="button" class="btn-secondary hidden" id="recap-share-btn">Copy Result</button>
+                </div>
+            </div>
+
+            <!-- Unified input surface: stepped bars, chromatic 2-layer piano, or 4×2 chords -->
+            <div class="keys-well" id="keys-well">
+                <div class="keys-row" id="keys-row" role="group" aria-label="Playable scale steps"></div>
+                <div class="acc-row hidden" id="acc-row" role="group" aria-label="Chromatic sharp and flat steps"></div>
+                <div class="chord-grid hidden" id="chord-grid" role="group" aria-label="Playable chord qualities"></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="seg seg-sm" role="group" aria-label="Key label style">
+                <button type="button" class="seg-btn is-active" data-label="steps" aria-pressed="true">1–7</button>
+                <button type="button" class="seg-btn" data-label="notes" aria-pressed="false">C–B</button>
+                <button type="button" class="seg-btn" data-label="solfege" aria-pressed="false">Do–Ti</button>
+            </div>
+            <button type="button" class="sound-chip" id="sound-chip" aria-haspopup="dialog" aria-controls="settings-backdrop">
+                <span class="sound-dot" aria-hidden="true"></span>
+                <span id="sound-chip-label">Marimba</span>
+                <span aria-hidden="true">▾</span>
+            </button>
+        </footer>
+
+        <p class="kbd-hint" id="kbd-hint"><kbd>Space</kbd> listen &nbsp;·&nbsp; <kbd>H</kbd> home &nbsp;·&nbsp; <kbd>1–7</kbd> / <kbd>C–B</kbd> play</p>
+    </main>
+
+    <div class="backdrop hidden" id="settings-backdrop">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+            <div class="sheet-head">
+                <h2 id="settings-title">Sound &amp; Settings</h2>
+                <button type="button" class="icon-btn" id="close-settings-btn" aria-label="Close settings">✕</button>
+            </div>
+
+            <div>
+                <p class="sheet-lbl">Instrument Voice</p>
+                <div class="timbre-grid" id="timbre-grid"></div>
+            </div>
+
+            <div class="toggles">
+                <p class="sheet-lbl">Ear Invariance &amp; Helpers</p>
+                <label class="toggle-row">
+                    <span><strong>Auto Home cue</strong><small>Play Home before each mystery sound</small></span>
+                    <input type="checkbox" id="opt-auto-home">
+                </label>
+                <label class="toggle-row">
+                    <span><strong>Auto Pull resolution</strong><small>Resolve missed notes &amp; arpeggiate chords</small></span>
+                    <input type="checkbox" id="opt-auto-resolve">
+                </label>
+                <label class="toggle-row">
+                    <span><strong>Shift Key (All 12 Keys)</strong><small>Move Home across all 12 keys for pure relative pitch</small></span>
+                    <input type="checkbox" id="opt-move-key">
+                </label>
+                <label class="toggle-row">
+                    <span><strong>Multi-Octave Range</strong><small>Mix low, middle, and high registers</small></span>
+                    <input type="checkbox" id="opt-multi-octave">
+                </label>
+            </div>
+
+            <div class="sheet-foot">
+                <button type="button" class="link-btn" id="unlock-all-btn">Already know music? Unlock all</button>
+                <button type="button" class="link-btn danger" id="reset-btn">Reset progress</button>
+            </div>
         </div>
     </div>
 
-    <script src="script.js" defer></script>
-
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="src/main.js"></script>
 </body>
 </html>
